@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaw</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --text-light: #666666;
+    --lime: #c8f560;
+    --mint: #a8e6cf;
+    --lavender: #d4a5ff;
+    --peach: #ffb4a2;
+    --sky: #a0c4ff;
+    --border: #e8e8e6;
+    --radius: 24px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  body {
+    font-family: 'Space Grotesk', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 40px 24px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+  }
+
+  .brand {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .brand span {
+    color: var(--text-light);
+    font-weight: 400;
+  }
+
+  .meta {
+    text-align: right;
+  }
+
+  .time {
+    font-size: 14px;
+    color: var(--text-light);
+  }
+
+  .refresh {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 4px;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .refresh:hover {
+    color: var(--text);
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .card-full {
+    grid-column: span 2;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .dot-lime { background: var(--lime); }
+  .dot-mint { background: var(--mint); }
+  .dot-lavender { background: var(--lavender); }
+  .dot-peach { background: var(--peach); }
+  .dot-sky { background: var(--sky); }
+
+  .card-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+
+  /* Status */
+  .status-main {
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+
+  .status-sub {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* Resources */
+  .resource {
+    margin-bottom: 16px;
+  }
+
+  .resource:last-child {
+    margin-bottom: 0;
+  }
+
+  .resource-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--text-light);
+  }
+
+  .resource-bar {
+    height: 6px;
+    background: var(--bg);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .resource-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1s ease;
+  }
+
+  .fill-lime { background: var(--lime); }
+  .fill-mint { background: var(--mint); }
+  .fill-peach { background: var(--peach); }
+
+  /* Models - Compact */
+  .models-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .model-tag {
+    padding: 8px 14px;
+    background: var(--bg);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .model-tag.active {
+    background: var(--lime);
+  }
+
+  /* Skills - Full List */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .skill-item {
+    padding: 10px 12px;
+    background: var(--bg);
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .skill-section {
+    margin-bottom: 20px;
+  }
+
+  .skill-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .skill-header {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 10px;
+  }
+
+  /* Agents */
+  .agent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .agent-item:last-child {
+    border-bottom: none;
+  }
+
+  .agent-name {
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  .agent-meta {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .agent-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+  }
+
+  /* Todo */
+  .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .todo-item:last-child {
+    border-bottom: none;
+  }
+
+  .todo-check {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .todo-check.done {
+    background: var(--lime);
+    border-color: var(--lime);
+  }
+
+  .todo-check.done::after {
+    content: '✓';
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .todo-text.done {
+    text-decoration: line-through;
+    color: var(--text-light);
+  }
+
+  /* Hooks */
+  .hooks-list {
+    display: flex;
+    gap: 12px;
+  }
+
+  .hook-item {
+    padding: 12px 16px;
+    background: var(--bg);
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .hook-name {
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .hook-status {
+    font-size: 11px;
+    color: var(--text-light);
+  }
+
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .card-full {
+      grid-column: span 1;
+    }
+    .skills-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="brand">OpenClaw <span>Dashboard</span></div>
+    <div class="meta">
+      <div class="time" id="clock"></div>
+      <div class="refresh" onclick="location.reload()">↻ refresh</div>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <!-- Status -->
+    <div class="card">
+      <div class="card-header">
+        <div class="dot dot-lime"></div>
+        <div class="card-title">Status</div>
+      </div>
+      <div class="status-main" id="status-main">Online</div>
+      <div class="status-sub" id="status-sub">
+        Gateway running<br>
+        Telegram enabled
+      </div>
+    </div>
+
+    <!-- Resources -->
+    <div class="card">
+      <div class="card-header">
+        <div class="dot dot-mint"></div>
+        <div class="card-title">Resources</div>
+      </div>
+      <div class="resource">
+        <div class="resource-label"><span>Memory</span><span id="mem-percent">14%</span></div>
+        <div class="resource-bar"><div class="resource-fill fill-mint" id="mem-bar"></div></div>
+      </div>
+      <div class="resource">
+        <div class="resource-label"><span>Storage</span><span id="storage-percent">22%</span></div>
+        <div class="resource-bar"><div class="resource-fill fill-peach" id="storage-bar"></div></div>
+      </div>
+      <div class="resource">
+        <div class="resource-label"><span>CPU</span><span id="cpu-val">0.15</span></div>
+        <div class="resource-bar"><div class="resource-fill fill-lime" id="cpu-bar"></div></div>
+      </div>
+    </div>
+
+    <!-- Models - Compact -->
+    <div class="card">
+      <div class="card-header">
+        <div class="dot dot-lavender"></div>
+        <div class="card-title">Models</div>
+      </div>
+      <div class="models-list" id="models-list">
+        <!-- Dynamic -->
+      </div>
+    </div>
+
+    <!-- Active Agents -->
+    <div class="card">
+      <div class="card-header">
+        <div class="dot dot-peach"></div>
+        <div class="card-title">Agents</div>
+      </div>
+      <div id="agents-list">
+        <!-- Dynamic -->
+      </div>
+    </div>
+
+    <!-- Skills - Full List -->
+    <div class="card card-full">
+      <div class="card-header">
+        <div class="dot dot-sky"></div>
+        <div class="card-title" id="skills-title">Skills</div>
+      </div>
+      
+      <div id="skills-container">
+        <!-- Dynamic -->
+      </div>
+    </div>
+
+    <!-- Todo -->
+    <div class="card">
+      <div class="card-header">
+        <div class="dot dot-peach"></div>
+        <div class="card-title">Todo</div>
+      </div>
+      <div class="todo-item">
+        <div class="todo-check done"></div>
+        <span class="todo-text done">Multi-model config</span>
+      </div>
+      <div class="todo-item">
+        <div class="todo-check done"></div>
+        <span class="todo-text done">Deploy dashboard</span>
+      </div>
+      <div class="todo-item">
+        <div class="todo-check done"></div>
+        <span class="todo-text done">Dynamic API Update</span>
+      </div>
+      <div class="todo-item">
+        <div class="todo-check"></div>
+        <span class="todo-text">Domain Setup</span>
+      </div>
+    </div>
+
+    <!-- Hooks -->
+    <div class="card">
+      <div class="card-header">
+        <div class="dot dot-mint"></div>
+        <div class="card-title">Hooks</div>
+      </div>
+      <div class="hooks-list" id="hooks-list">
+        <!-- Dynamic -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const opts = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'UTC' };
+    document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', opts) + ' UTC';
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // Auto-refresh API
+  async function fetchStatus() {
+    try {
+      const response = await fetch('/api/status');
+      if (response.ok) {
+        const data = await response.json();
+        updateDashboard(data);
+        console.log('Status updated:', data.timestamp);
+      }
+    } catch (e) {
+      console.log('API unavailable');
+    }
+  }
+
+  function updateDashboard(data) {
+    // Update Status
+    document.getElementById('status-main').textContent = data.status.charAt(0).toUpperCase() + data.status.slice(1);
+    document.getElementById('status-sub').innerHTML = `Gateway ${data.gateway.running ? 'running' : 'stopped'}<br>Telegram ${data.telegram.enabled ? 'enabled' : 'disabled'}`;
+
+    // Update Resources
+    if (data.resources) {
+      document.getElementById('mem-percent').textContent = data.resources.memory.used_percent + '%';
+      document.getElementById('mem-bar').style.width = data.resources.memory.used_percent + '%';
+      document.getElementById('storage-percent').textContent = data.resources.storage.used_percent + '%';
+      document.getElementById('storage-bar').style.width = data.resources.storage.used_percent + '%';
+      document.getElementById('cpu-val').textContent = data.resources.cpu.load;
+      document.getElementById('cpu-bar').style.width = Math.min(data.resources.cpu.load * 50, 100) + '%';
+    }
+
+    // Update Models
+    const modelsList = document.getElementById('models-list');
+    modelsList.innerHTML = '';
+    data.models.forEach(m => {
+      const span = document.createElement('span');
+      span.className = 'model-tag' + (m.default ? ' active' : '');
+      span.textContent = m.name;
+      modelsList.appendChild(span);
+    });
+
+    // Update Agents
+    const agentsList = document.getElementById('agents-list');
+    agentsList.innerHTML = '';
+    data.agents.forEach(a => {
+      const div = document.createElement('div');
+      div.className = 'agent-item';
+      div.innerHTML = `
+        <div>
+          <div class="agent-name">${a.name}</div>
+          <div class="agent-meta">${a.channel} · ${a.model || ''}</div>
+        </div>
+        <div class="agent-status"></div>
+      `;
+      agentsList.appendChild(div);
+    });
+
+    // Update Skills
+    document.getElementById('skills-title').textContent = `Skills (${data.skills.total} total)`;
+    const skillsContainer = document.getElementById('skills-container');
+    skillsContainer.innerHTML = '';
+    
+    if (data.skills.bundled_list.length > 0) {
+      const section = document.createElement('div');
+      section.className = 'skill-section';
+      section.innerHTML = `<div class="skill-header">System Skills (${data.skills.system})</div>`;
+      const grid = document.createElement('div');
+      grid.className = 'skills-grid';
+      data.skills.bundled_list.forEach(s => {
+        const item = document.createElement('div');
+        item.className = 'skill-item';
+        item.textContent = s;
+        grid.appendChild(item);
+      });
+      section.appendChild(grid);
+      skillsContainer.appendChild(section);
+    }
+
+    if (data.skills.workspace_list.length > 0) {
+      const section = document.createElement('div');
+      section.className = 'skill-section';
+      section.innerHTML = `<div class="skill-header">Workspace Skills (${data.skills.workspace})</div>`;
+      const grid = document.createElement('div');
+      grid.className = 'skills-grid';
+      data.skills.workspace_list.forEach(s => {
+        const item = document.createElement('div');
+        item.className = 'skill-item';
+        item.textContent = s;
+        grid.appendChild(item);
+      });
+      section.appendChild(grid);
+      skillsContainer.appendChild(section);
+    }
+
+    // Update Hooks
+    const hooksList = document.getElementById('hooks-list');
+    hooksList.innerHTML = '';
+    data.hooks.forEach(h => {
+      const div = document.createElement('div');
+      div.className = 'hook-item';
+      div.innerHTML = `
+        <div class="hook-name">${h.name}</div>
+        <div class="hook-status">${h.enabled ? 'enabled' : 'disabled'}</div>
+      `;
+      hooksList.appendChild(div);
+    });
+  }
+
+  // Poll every 5 seconds
+  fetchStatus();
+  setInterval(fetchStatus, 5000);
+</script>
+
+</body>
+</html>
